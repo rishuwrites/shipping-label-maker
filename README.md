@@ -17,6 +17,7 @@ The `date` column should contain dates. Labels print dates as `DD-MM-YYYY` witho
 ## Files
 - `index.html` – page, `labels.js` – label layout code (settings at the top)
 - `libs/` – SheetJS, jsPDF, JsBarcode, qrcode-generator (bundled, work offline)
+- `assets/lenskart-logo.png` – default label logo
 - `sample/sample_shipments.xlsx` – dummy data
 
-Print at **Actual size**, paper 4 x 2 in. Replace the logo from the page (upload) or edit `DEFAULT_LOGO` in `labels.js`.
+Print at **Actual size**, paper 4 x 2 in. Upload a different logo on the page to override the default Lenskart logo.
