@@ -29,7 +29,7 @@ function cellText(v){return typeof v==="number"?(Number.isInteger(v)?v.toFixed(0
 function rowsFromSheet(aoa){return aoa.slice(1).filter(v=>v.some(x=>x!==""&&x!=null)).map(v=>({awb:fix(cellText(v[0]))||fix(cellText(v[1])),order:fix(cellText(v[1])),receiver:fix(v[2]),a1:fix(v[3]),a2:fix(v[4]),a3:fix(v[5]),pin:fix(cellText(v[6])),tel:fix(cellText(v[7])),courier:fix(v[8]),date:fmtDate(v[9]),otype:fix(v[10])}))}
 function code128(t){const o={};JsBarcode(o,t,{format:"CODE128"});return o.encodings.map(e=>e.data).join("")}
 function build(rows,logo){
-  logo=logo||DEFAULT_LOGO;
+  logo=logo||root.Labels.DEFAULT_LOGO;
   const doc=new root.jspdf.jsPDF({unit:"pt",format:[PW,PH],orientation:"landscape",compress:true});
   const W=(t,s,f)=>{doc.setFont(f||"helvetica","bold");doc.setFontSize(s);return doc.getTextWidth(t)};
   const T=(t,s,x,y,f)=>{doc.setFont(f||"helvetica","bold");doc.setFontSize(s);doc.text(t,x,y)};
