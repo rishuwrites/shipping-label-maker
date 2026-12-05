@@ -2,10 +2,10 @@
 
 Browser tool: upload an Excel sheet and download a PDF of 4 x 2 inch black & white shipping labels (barcode, QR, address, order no). Everything runs in the browser; no data is uploaded anywhere.
 
-## Publish on GitHub Pages
-1. Create a repo and upload all files in this folder (keep the folder structure).
-2. Repo **Settings → Pages → Build from branch → main / (root)**.
-3. Open https://YOUR-USERNAME.github.io/REPO-NAME/
+## Live site
+https://rishuwrites.github.io/shipping-label-maker/
+
+Source repository: https://github.com/rishuwrites/shipping-label-maker
 
 You can also just open `index.html` locally.
 
