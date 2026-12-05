@@ -11,11 +11,19 @@ function fmtDate(v){
     year=d.getUTCFullYear();month=d.getUTCMonth()+1;day=d.getUTCDate();
   }else{
     const text=fix(v);
-    const match=text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:$|[T\s])/);
+    let match=text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:$|[T\s])/);
     if(match){year=+match[1];month=+match[2];day=+match[3]}
-    else return text.replace(/(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})(?:[T\s].*)?$/,"$1");
+    else{
+      match=text.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:$|[T\s])/);
+      if(!match)return text.replace(/(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})(?:[T\s].*)?$/,"$1");
+      const first=+match[1],second=+match[2];
+      year=+match[3];
+      if(first>12){day=first;month=second}
+      else if(second>12){month=first;day=second}
+      else{day=first;month=second}
+    }
   }
-  return month+"/"+day+"/"+String(year%100).padStart(2,"0");
+  return String(day).padStart(2,"0")+"-"+String(month).padStart(2,"0")+"-"+String(year).padStart(4,"0");
 }
 function cellText(v){return typeof v==="number"?(Number.isInteger(v)?v.toFixed(0):String(v)):v}
 function rowsFromSheet(aoa){return aoa.slice(1).filter(v=>v.some(x=>x!==""&&x!=null)).map(v=>({awb:fix(cellText(v[0]))||fix(cellText(v[1])),order:fix(cellText(v[1])),receiver:fix(v[2]),a1:fix(v[3]),a2:fix(v[4]),a3:fix(v[5]),pin:fix(cellText(v[6])),tel:fix(cellText(v[7])),courier:fix(v[8]),date:fmtDate(v[9]),otype:fix(v[10])}))}
