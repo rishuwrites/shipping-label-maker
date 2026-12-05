@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Label Maker – 4x2 shipping labels</title>
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#555;--bd:#ccc;--ac:#111}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#f2f2f2;--mut:#aaa;--bd:#444;--ac:#f2f2f2}}
+body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:640px;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.5rem}.card{border:1px solid var(--bd);border-radius:10px;padding:1rem;margin:1rem 0}
+label{display:block;font-weight:600;margin-bottom:.4rem}small,.mut{color:var(--mut)}
+button{font:inherit;font-weight:600;background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:.7rem 1.2rem;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}a{color:inherit}#msg{margin-top:.8rem;min-height:1.5em}.err{color:#c00}
+</style></head><body>
+<h1>Label Maker</h1>
+<p class="mut">Excel → 4 × 2 inch black &amp; white labels (PDF). Everything runs in your browser; your data is never uploaded.</p>
+<div class="card"><label for="x">1. Excel file (.xlsx / .xls / .csv)</label><input id="x" type="file" accept=".xlsx,.xls,.csv">
+<p><small>Columns: AWBNO, Order, Receiver Name, address1, address2, address3, pincode, tel number, CURIOUR, date, order type. <a href="sample/sample_shipments.xlsx" download>Download sample</a></small></p></div>
+<div class="card"><label for="l">2. Logo (optional)</label><input id="l" type="file" accept="image/*"><p><small>Any image on a white background. Default is a placeholder.</small></p></div>
+<button id="go" disabled>Generate PDF</button><div id="msg"></div>
+<script src="libs/xlsx.full.min.js"></script><script src="libs/jspdf.umd.min.js"></script><script src="libs/JsBarcode.all.min.js"></script><script src="libs/qrcode.js"></script><script src="labels.js"></script>
+<script>
+let rows=[],logo=null;const $=id=>document.getElementById(id),msg=(t,e)=>{$("msg").textContent=t;$("msg").className=e?"err":""};
+$("x").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true});
+ const ws=wb.Sheets[wb.SheetNames[0]];rows=Labels.rowsFromSheet(XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""}));
+ $("go").disabled=!rows.length;msg(rows.length?rows.length+" labels ready.":"No data rows found.",!rows.length)}catch(err){msg("Could not read file: "+err.message,1)}};
+$("l").onchange=e=>{const f=e.target.files[0];if(!f){logo=null;return}const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{logo=Labels.processLogo(i);msg("Logo loaded.")};i.src=r.result};r.readAsDataURL(f)};
+$("go").onclick=()=>{try{Labels.build(rows,logo).save("labels_4x2.pdf");msg("Done – print at Actual size, paper 4 x 2 in.")}catch(err){msg("Error: "+err.message,1)}};
+</script></body></html>
